@@ -10,6 +10,7 @@ export default function DamageSidebar() {
   const damages = useAppStore((s) => s.damages);
   const updateDamageLength = useAppStore((s) => s.updateDamageLength);
   const focusDamage = useAppStore((s) => s.focusDamage);
+  const setSpanwisePosition = useAppStore((s) => s.setSpanwisePosition);
 
   const damage = damages.find((d) => d.id === selectedDamageId) ?? null;
   const blade = damage ? turbine?.blades.find((b) => b.id === damage.bladeId) : null;
@@ -59,7 +60,7 @@ export default function DamageSidebar() {
 
   const handleSave = () => {
     const val = parseFloat(tempLength);
-    if (!isNaN(val) && val > 0) {
+    if (!isNaN(val) && val >= 0) {
       updateDamageLength(damage.id, val);
       setEditMode(false);
     }
@@ -264,7 +265,12 @@ export default function DamageSidebar() {
         </div>
 
         <button
-          onClick={() => focusDamage(damage.id)}
+          onClick={() => {
+            if (blade) {
+              setSpanwisePosition((damage.distanceFromRoot / blade.length) * 100);
+            }
+            focusDamage(damage.id);
+          }}
           className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-500 to-blue-600 hover:from-cyan-500 hover:via-sky-400 hover:to-blue-500 text-white font-semibold shadow-xl shadow-cyan-500/30 transition-all active:scale-[0.98]"
         >
           <Crosshair className="w-5 h-5" />

@@ -69,10 +69,10 @@ export default function Header() {
 
           <div className="flex items-center p-1.5 rounded-2xl bg-slate-800/70 border border-slate-600/50 shadow-inner">
             <button
-              onClick={() => setSelectedBlade('all' as any)}
+              onClick={() => setSelectedBlade(null as any)}
               className={cn(
                 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300',
-                !selectedBladeId || selectedBladeId === ('all' as any)
+                !selectedBladeId
                   ? 'bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/30'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50'
               )}

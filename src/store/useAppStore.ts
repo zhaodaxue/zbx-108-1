@@ -24,9 +24,16 @@ export const useAppStore = create<AppState>((set) => ({
   setSelectedBlade: (id) => set({ selectedBladeId: id }),
 
   focusDamage: (damageId) =>
-    set({
-      selectedDamageId: damageId,
-      focusTriggerId: damageId,
+    set((state) => {
+      const dmg = state.damages.find((d: Damage) => d.id === damageId);
+      const updates: Partial<AppState> = {
+        selectedDamageId: damageId,
+        focusTriggerId: damageId,
+      };
+      if (dmg && dmg.bladeId !== state.selectedBladeId) {
+        updates.selectedBladeId = dmg.bladeId;
+      }
+      return updates;
     }),
 
   clearFocusTrigger: () => set({ focusTriggerId: null }),

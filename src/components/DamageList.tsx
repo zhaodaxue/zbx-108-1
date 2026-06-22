@@ -16,7 +16,7 @@ export default function DamageList() {
 
   const sortedDamages = useMemo(() => {
     return [...damages]
-      .filter((d) => !selectedBladeId || selectedBladeId === ('all' as any) || d.bladeId === selectedBladeId)
+      .filter((d) => !selectedBladeId || d.bladeId === selectedBladeId)
       .sort((a, b) => a.distanceFromRoot - b.distanceFromRoot);
   }, [damages, selectedBladeId]);
 
@@ -77,7 +77,12 @@ export default function DamageList() {
             return (
               <div
                 key={damage.id}
-                onClick={() => setSelectedDamage(damage.id)}
+                onClick={() => {
+                  if (blade) {
+                    setSpanwisePosition(spanPct);
+                  }
+                  focusDamage(damage.id);
+                }}
                 className={cn(
                   'group relative cursor-pointer rounded-2xl p-4 border transition-all duration-300',
                   isSelected
